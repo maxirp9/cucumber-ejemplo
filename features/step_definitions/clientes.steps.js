@@ -70,3 +70,9 @@ Then('debo ver un array con {int} clientes', function (cantidadEsperada) {
   assert.strictEqual(Array.isArray(response.body), true);
   assert.strictEqual(response.body.length, cantidadEsperada);
 });
+
+Then('el status debe ser {int}', function(statusEsperado) {
+  assert.strictEqual(response.status, statusEsperado);
+});
+
+

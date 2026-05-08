@@ -75,16 +75,6 @@ app.get('/clientes', (req, res) => {
   res.json(clientes); // debe ser un array de objetos
 });
 
-// Endpoint para validar número positivo vía query
-// Ejemplo: /validar-numero?numero=5
-app.get('/validar-numero', (req, res) => {
-  const numero = parseInt(req.query.numero);
-  if (numero > 0) {
-    res.json({ mensaje: 'Número válido' });
-  } else {
-    res.json({ mensaje: 'Número inválido' });
-  }
-});
 
 
 export default app;

@@ -33,3 +33,10 @@ Feature: ABM de Clientes
     And existe un cliente con email "cliente2@correo.com"
     When consulto todos los clientes
     Then debo ver un array con 2 clientes
+
+# ----------------- CREAR DUPLICADO -----------------
+  Scenario: Intentar crear un cliente que ya existe
+    Given existe un cliente con email "cliente@correo.com"
+    When creo un cliente con nombre "Juan Pérez" y email "cliente@correo.com"
+    Then el status debe ser 400
+    And debo ver el mensaje de cliente "El cliente ya existe"
